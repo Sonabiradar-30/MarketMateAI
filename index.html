@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarketMate AI - Smart Marketing Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">M</div>
+            <div>
+                <h2>MarketMate <span>AI</span></h2>
+                <small>SMART BUSINESS GROWTH</small>
+            </div>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <button class="nav active" data-tab="dashboard">▦ Dashboard</button>
+        <button class="nav" data-tab="business">▣ Business Onboarding</button>
+        <button class="nav" data-tab="content">✦ AI Content Studio</button>
+        <button class="nav" data-tab="campaign">◷ Campaign Planner</button>
+        <button class="nav" data-tab="analytics">▥ Analytics & AI Coach</button>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <span>✦</span>
+                <h3>Grow smarter!</h3>
+                <p>Let AI help your business reach more customers.</p>
+            </div>
+            <small>MarketMate AI © 2026</small>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <h2 id="pageTitle">Dashboard Overview</h2>
+                <p>Welcome back! Let's grow your business today.</p>
+            </div>
+            <div class="profile">
+                <div class="avatar">MM</div>
+                <div><b>Business Owner</b><small>Free Plan</small></div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="tab-page active-page">
+            <div class="welcome">
+                <div>
+                    <span class="eyebrow">YOUR AI MARKETING PARTNER</span>
+                    <h1>Grow your business<br>with <span>MarketMate AI.</span></h1>
+                    <p>Create smarter campaigns, attract customers and grow sales.</p>
+                    <button class="primary" onclick="showTab('content')">Create AI Content →</button>
+                </div>
+                <div class="welcome-art">✦</div>
+            </div>
+
+            <h3 class="section-heading">Business Performance</h3>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span>👁 Total Reach</span>
+                    <h2>12,450</h2>
+                    <small class="positive">↑ 18.5% this month</small>
+                </div>
+                <div class="stat-card">
+                    <span>❤️ Engagement</span>
+                    <h2>8.6%</h2>
+                    <small class="positive">↑ 2.4% this month</small>
+                </div>
+                <div class="stat-card">
+                    <span>🎟 Coupons Redeemed</span>
+                    <h2>248</h2>
+                    <small class="positive">↑ 12% this month</small>
+                </div>
+                <div class="stat-card">
+                    <span>₹ Sales Lift</span>
+                    <h2>24%</h2>
+                    <small class="positive">↑ 8% this month</small>
+                </div>
+            </div>
+
+            <div class="two-column">
+                <div class="panel">
+                    <div class="panel-heading">
+                        <h3>Quick Actions</h3>
+                        <span>✦ AI Powered</span>
+                    </div>
+                    <div class="quick-grid">
+                        <button onclick="showTab('business')">🏪<b>Add Business</b><small>Set up your profile</small></button>
+                        <button onclick="showTab('content')">✍️<b>Generate Content</b><small>Create promotions</small></button>
+                        <button onclick="showTab('campaign')">📅<b>Plan Campaign</b><small>Plan your week</small></button>
+                        <button onclick="showTab('analytics')">📊<b>View Analytics</b><small>Track performance</small></button>
+                    </div>
+                </div>
+                <div class="panel">
+                    <h3>AI Marketing Tip</h3>
+                    <div class="tip">
+                        <span>💡</span>
+                        <p>Post engaging product videos during evening hours to attract more local customers. Try adding a limited-time offer!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BUSINESS ONBOARDING -->
+        <section id="business" class="tab-page">
+            <div class="page-intro">
+                <span class="eyebrow">STEP 01</span>
+                <h1>Business Onboarding</h1>
+                <p>Tell us about your business so MarketMate AI can create personalized marketing ideas.</p>
+            </div>
+
+            <div class="panel form-panel">
+                <h3>Business Information</h3>
+                <form id="businessForm">
+                    <label>Business Name</label>
+                    <input id="businessName" placeholder="e.g. Sweet Treats Bakery" required>
+
+                    <div class="form-row">
+                        <div>
+                            <label>Business Category</label>
+                            <select id="category">
+                                <option>Home Bakery</option>
+                                <option>Restaurant / Cafe</option>
+                                <option>Clothing Store</option>
+                                <option>Salon / Beauty</option>
+                                <option>Gym / Fitness</option>
+                                <option>Retail Shop</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>City / Locality</label>
+                            <input id="location" placeholder="e.g. Bidar, Karnataka" required>
+                        </div>
+                    </div>
+
+                    <label>Target Business Vibe</label>
+                    <select id="vibe">
+                        <option>Modern and Trendy</option>
+                        <option>Friendly and Affordable</option>
+                        <option>Premium and Luxury</option>
+                        <option>Traditional and Local</option>
+                        <option>Fun and Creative</option>
+                    </select>
+
+                    <label>Product or Service Description</label>
+                    <textarea id="description" rows="4" placeholder="Describe your products, services and special features..." required></textarea>
+
+                    <button class="primary" type="submit">Save Business Profile →</button>
+                </form>
+                <div id="businessResult" class="result hidden"></div>
+            </div>
+        </section>
+
+        <!-- AI CONTENT STUDIO -->
+        <section id="content" class="tab-page">
+            <div class="page-intro">
+                <span class="eyebrow">STEP 02</span>
+                <h1>AI Content & Offer Studio</h1>
+                <p>Turn your products into attractive marketing content.</p>
+            </div>
+
+            <div class="panel">
+                <h3>Generate Marketing Content ✦</h3>
+                <label>What are you promoting?</label>
+                <input id="product" placeholder="e.g. Chocolate cake, summer collection...">
+
+                <div class="form-row">
+                    <div>
+                        <label>Content Platform</label>
+                        <select id="platform">
+                            <option>Instagram</option>
+                            <option>WhatsApp</option>
+                            <option>Facebook</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Language</label>
+                        <select id="language">
+                            <option>English</option>
+                            <option>Hindi</option>
+                            <option>Kannada</option>
+                        </select>
+                    </div>
+                </div>
+
+                <label>Content Type</label>
+                <select id="contentType">
+                    <option>Social Media Caption</option>
+                    <option>WhatsApp Broadcast</option>
+                    <option>Hashtags</option>
+                    <option>Special Promotional Offer</option>
+                </select>
+
+                <button class="primary" onclick="generateContent()">✦ Generate Content</button>
+
+                <div id="contentResult" class="result hidden">
+                    <div class="panel-heading">
+                        <h3>Your Generated Content</h3>
+                        <button class="secondary" onclick="copyContent()">Copy Text</button>
+                    </div>
+                    <div id="generatedText" class="generated-text"></div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Smart Promo & Offer Recommender</h3>
+                <p class="muted">Choose your business goal to get a promotional idea.</p>
+                <select id="goal">
+                    <option>Increase Sales</option>
+                    <option>Attract New Customers</option>
+                    <option>Increase Weekend Footfall</option>
+                    <option>Clear Old Stock</option>
+                    <option>Reward Regular Customers</option>
+                </select>
+                <button class="secondary" onclick="generateOffer()">Suggest an Offer</button>
+                <div id="offerResult" class="result hidden"></div>
+            </div>
+        </section>
+
+        <!-- CAMPAIGN PLANNER -->
+        <section id="campaign" class="tab-page">
+            <div class="page-intro">
+                <span class="eyebrow">STEP 03</span>
+                <h1>Customer & Campaign Planner</h1>
+                <p>Understand your customers and organize your weekly marketing.</p>
+            </div>
+
+            <div class="panel">
+                <h3>Customer Audience Personas</h3>
+                <p class="muted">Suggested customer groups for local businesses.</p>
+                <div class="persona-grid">
+                    <div class="persona">
+                        <span>🎓</span><h3>College Students</h3>
+                        <p>Affordable offers and trendy products.</p>
+                        <small>Active: 4 PM – 9 PM</small>
+                        <small>Platform: Instagram</small>
+                    </div>
+                    <div class="persona">
+                        <span>💼</span><h3>Working Professionals</h3>
+                        <p>Convenience, quality and quick service.</p>
+                        <small>Active: 7 AM – 9 AM</small>
+                        <small>Platform: WhatsApp</small>
+                    </div>
+                    <div class="persona">
+                        <span>👨‍👩‍👧</span><h3>Local Families</h3>
+                        <p>Family combos and value deals.</p>
+                        <small>Active: 5 PM – 9 PM</small>
+                        <small>Platform: Facebook</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <h3>Your 7-Day Campaign Calendar</h3>
+                    <button class="secondary" onclick="generateCalendar()">Generate New Plan</button>
+                </div>
+                <div id="calendar" class="calendar"></div>
+            </div>
+        </section>
+
+        <!-- ANALYTICS -->
+        <section id="analytics" class="tab-page">
+            <div class="page-intro">
+                <span class="eyebrow">STEP 04</span>
+                <h1>Performance Analytics & AI Coach</h1>
+                <p>Understand your marketing results and improve your next campaign.</p>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <h3>Campaign Analytics</h3>
+                    <span class="demo-label">DEMO DATA</span>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card"><span>Total Reach</span><h2 id="reach">12,450</h2></div>
+                    <div class="stat-card"><span>Engagement Rate</span><h2 id="engagement">8.6%</h2></div>
+                    <div class="stat-card"><span>Coupon Redemptions</span><h2 id="redemptions">248</h2></div>
+                    <div class="stat-card"><span>Sales Lift</span><h2 id="sales">24%</h2></div>
+                </div>
+                <h3>Weekly Campaign Reach</h3>
+                <div class="chart" id="chart">
+                    <div class="bar-item"><div class="bar" style="height:45%"></div><small>Mon</small></div>
+                    <div class="bar-item"><div class="bar" style="height:65%"></div><small>Tue</small></div>
+                    <div class="bar-item"><div class="bar" style="height:55%"></div><small>Wed</small></div>
+                    <div class="bar-item"><div class="bar" style="height:80%"></div><small>Thu</small></div>
+                    <div class="bar-item"><div class="bar" style="height:70%"></div><small>Fri</small></div>
+                    <div class="bar-item"><div class="bar" style="height:95%"></div><small>Sat</small></div>
+                    <div class="bar-item"><div class="bar" style="height:85%"></div><small>Sun</small></div>
+                </div>
+                <div class="upload-area">
+                    <h3>Upload Your Campaign CSV</h3>
+                    <p class="muted">Upload a CSV containing reach, engagement, redemptions and sales lift.</p>
+                    <input type="file" id="csvFile" accept=".csv">
+                    <button class="secondary" onclick="loadCSV()">Import Analytics</button>
+                    <p id="csvMessage"></p>
+                </div>
+            </div>
+
+            <div class="panel coach">
+                <h3>✦ Your AI Marketing Coach</h3>
+                <p>Get practical suggestions to improve your marketing results.</p>
+                <button class="primary" onclick="getTips()">Generate Optimization Tips</button>
+                <div id="tipsResult" class="result hidden"></div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
